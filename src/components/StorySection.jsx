@@ -61,7 +61,7 @@ export default function StorySection() {
               }}
             >
               <motion.img
-                src="/images/soo-facade-wide.jpg"
+                src="./images/soo-facade-wide.jpg"
                 alt="Wide exterior view of SOO Coffee glass conservatory between rain trees in Jubilee Hills"
                 style={{
                   width: '100%',
@@ -94,7 +94,7 @@ export default function StorySection() {
                 }}
               >
                 <img
-                  src="/images/soo-espresso-bar.jpg"
+                  src="./images/soo-espresso-bar.jpg"
                   alt="SOO Coffee warm walnut wood espresso counter with ambient under-counter lighting"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />

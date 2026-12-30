@@ -142,7 +142,7 @@ export default function Hero({ onNavigate }) {
           className="hero-media-frame"
         >
           <motion.img
-            src="/images/soo-facade-detail.jpg"
+            src="./images/soo-facade-detail.jpg"
             alt="SOO Coffee & Pickleball real facade with dappled sunlight and black steel glass conservatory on Road No. 66, Jubilee Hills"
             style={{
               width: '100%',

@@ -185,7 +185,7 @@ export default function PickleballBanner() {
             }}
           >
             <motion.img
-              src="/images/soo-playo-court.jpg"
+              src="./images/soo-playo-court.jpg"
               alt="Actual SOO Coffee & Pickleball outdoor terracotta courts surrounded by palm trees in Jubilee Hills, Hyderabad"
               loading="lazy"
               style={{

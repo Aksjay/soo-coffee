@@ -70,7 +70,7 @@ export default function Navbar({ onNavigate }) {
             }}
           >
             <img
-              src="/images/soo-logo.png"
+              src="./images/soo-logo.png"
               alt="SOO Coffee & Pickleball"
               style={{
                 height: scrolled ? '32px' : '38px',
