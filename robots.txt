@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soocoffee.com/sitemap.xml
