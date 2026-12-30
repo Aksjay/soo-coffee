@@ -1,0 +1,425 @@
+/* ==========================================================================
+   SOO Coffee & Pickleball — Design System & Editorial Styles
+   Palette:
+     Warm Oat Milk   #F7F4EF
+     Raw Linen       #EAE3D5
+     Roasted Espresso #231B15 (14.8:1 on #F7F4EF — WCAG AAA)
+     Matcha Sage     #4A6B53 (#FFFFFF on #4A6B53 = 5.97:1 — WCAG AA)
+     Sage Tint       #8EB398 (6.6:1 on #231B15 — WCAG AA for dark-mode text)
+     Terracotta Hint #A84A39 (echoes SOO facade louvers & real red courts)
+   ========================================================================== */
+
+:root {
+  --oat: #F7F4EF;
+  --oat-elevated: #FCFBF8;
+  --linen: #EAE3D5;
+  --linen-deep: #DDD4C2;
+  --espresso: #231B15;
+  --espresso-soft: #52463C;
+  --espresso-muted: #6C5F54;
+  --sage: #4A6B53;
+  --sage-hover: #3B5642;
+  --sage-tint: #8EB398;
+  --terracotta: #A84A39;
+  --rule: rgba(35, 27, 21, 0.12);
+  --rule-strong: rgba(35, 27, 21, 0.22);
+  --rule-dark: rgba(247, 244, 239, 0.14);
+
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--oat);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Handled smoothly by Lenis */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--oat);
+  color: var(--espresso);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle paper grain overlay — very delicate tactile print feel */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Selection */
+::selection {
+  background-color: var(--sage);
+  color: #FFFFFF;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--oat);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(35, 27, 21, 0.22);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(35, 27, 21, 0.38);
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Typography Scale (exact user specification) */
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.h1-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.15vw, 4.5rem); /* 40px mobile → 72px desktop */
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.h2-section {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.6vw, 2.75rem); /* 36px → 44px */
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.h3-menu {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.body-editorial {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(15px, 1.05vw, 16px);
+  line-height: 1.6;
+}
+
+.overline {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.6rem;
+  background-color: var(--sage);
+  color: #FFFFFF;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease, box-shadow 0.35s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--sage-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -10px rgba(74, 107, 83, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  background-color: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background-color: var(--espresso);
+  color: var(--oat);
+  border-color: var(--espresso);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  background-color: transparent;
+  color: var(--oat);
+  border: 1px solid rgba(247, 244, 239, 0.28);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-ghost-dark:hover {
+  background-color: var(--oat);
+  color: var(--espresso);
+  border-color: var(--oat);
+  transform: translateY(-2px);
+}
+
+/* Marquee Animation */
+@keyframes soo-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: soo-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Logo blend trick: uploaded JPEG has pure white bg, multiply makes it seamlessly transparent on Oat/Linen */
+.soo-logo-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+}
+
+/* Live pulsing status dot */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.status-dot-live {
+  animation: status-pulse 2.2s ease-in-out infinite;
+}
+
+/* Sticky nav frosted surface */
+.nav-frosted {
+  background: rgba(247, 244, 239, 0.86);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Custom dietary indicator squares (Indian FSSAI inspired, elevated minimalist) */
+.diet-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1.4px solid currentColor;
+  flex-shrink: 0;
+}
+
+.diet-mark::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.diet-veg {
+  color: var(--sage);
+}
+
+.diet-nonveg {
+  color: var(--terracotta);
+}
+
+/* Hide duplicate browser native search cancel X */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Scrollbar-free horizontal strip for category tabs with soft right fade hint */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.tabs-fade-wrap {
+  position: relative;
+}
+.tabs-fade-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0.65rem;
+  width: 36px;
+  background: linear-gradient(to right, rgba(247, 244, 239, 0), rgba(247, 244, 239, 0.96));
+  pointer-events: none;
+}
+
+/* Subtle architectural underline link */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.link-underline:hover::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+/* Responsive safe bottom padding when sticky mobile action bar is shown */
+@media (max-width: 767px) {
+  .mobile-safe-footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Accessibility: honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .status-dot-live {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
